@@ -11,6 +11,17 @@ const HeaderContainer = styled.header`
     width: 50%;
     border-radius: 1rem;
     
+    @media (max-width: 1024px) {
+        width: 80%;
+    }
+    @media (max-width: 768px) {
+        width: 95%;
+        padding: 0 15px;
+    }
+    @media (max-width: 480px) {
+        width: 100%;
+        border-radius: 0.8rem;
+    }
 `;
 
 const StylesSectionContainer = styled.section`
@@ -21,12 +32,19 @@ const StylesSectionContainer = styled.section`
     justify-content: center;
     position: relative;
     z-index: 10;
+
+    @media (max-width: 768px) {
+        padding: 1.5rem 1rem;
+    }
 `;
 
 const ListContainer = styled.ul`
     display: flex;
-    gap: 10px;
+    gap: 15px;
 
+    @media (max-width: 480px) {
+        gap: 10px;
+    }
 `;
 
 const LogoContainer = styled.div`
@@ -48,6 +66,10 @@ const ListItem = styled.li`
     color: white;
     text-transform: uppercase;
     font-size: 1.4rem;
+
+    @media (max-width: 480px) {
+        font-size: 1.2rem;
+    }
 `;
 
 

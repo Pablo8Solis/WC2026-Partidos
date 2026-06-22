@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { toggleFavoriteMatch } from '../../redux/favoritesSlice';
 import { useGetMatchesQuery } from '../../redux/apiSlice';
 
 import {
@@ -19,20 +17,14 @@ import {
     LiveTag,
     ScoreText,
     TimeText,
-    VsText,
-    FavoriteButton
+    VsText
 } from "./styles";
 
 const Home = () => {
     const [activeTab, setActiveTab] = useState('todos'); // 'todos', 'live', 'upcoming'
 
-    const dispatch = useDispatch();
-
-    // Select favorites from Redux store
-    const favorites = useSelector((state) => state.favorites.matches);
-
     // Fetch data using RTK Query
-    const { data: matchesResponse, isLoading: isLoadingMatches } = useGetMatchesQuery();
+    const { data: matchesResponse } = useGetMatchesQuery();
 
     const matches = (matchesResponse?.matches || []).map(match => {
         const dateObj = new Date(match.utcDate);
@@ -64,12 +56,6 @@ const Home = () => {
             isUpcoming: match.status === 'TIMED'
         };
     });
-
-
-
-    const handleToggleFavorite = (id) => {
-        dispatch(toggleFavoriteMatch(id));
-    };
 
     // Filter matches
     const filteredMatches = matches.filter(match => {
@@ -107,19 +93,19 @@ const Home = () => {
 
                     <TabContainer>
                         <TabButton
-                            active={activeTab === 'todos'}
+                            $active={activeTab === 'todos'}
                             onClick={() => setActiveTab('todos')}
                         >
                             Todos
                         </TabButton>
                         <TabButton
-                            active={activeTab === 'live'}
+                            $active={activeTab === 'live'}
                             onClick={() => setActiveTab('live')}
                         >
                             En vivo
                         </TabButton>
                         <TabButton
-                            active={activeTab === 'upcoming'}
+                            $active={activeTab === 'upcoming'}
                             onClick={() => setActiveTab('upcoming')}
                         >
                             Próximos
@@ -132,10 +118,10 @@ const Home = () => {
                                 <DateHeader>{date}</DateHeader>
                                 <MatchesGrid>
                                     {groupedMatches[date].map(match => (
-                                        <MatchCard key={match.id} isLive={match.isLive}>
+                                        <MatchCard key={match.id} $isLive={match.isLive}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', width: '35%' }}>
                                                 {match.team1Crest && <img src={match.team1Crest} alt="" style={{ width: '3.5rem', height: '2.5rem', objectFit: 'contain', borderRadius: '0.4rem', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }} />}
-                                                <TeamName align="left" style={{ width: 'auto' }}>{match.team1}</TeamName>
+                                                <TeamName $align="left" style={{ width: 'auto' }}>{match.team1}</TeamName>
                                             </div>
 
                                             <ScoreContainer>
@@ -153,7 +139,7 @@ const Home = () => {
                                             </ScoreContainer>
 
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', width: '35%', justifyContent: 'flex-end' }}>
-                                                <TeamName align="right" style={{ width: 'auto' }}>{match.team2}</TeamName>
+                                                <TeamName $align="right" style={{ width: 'auto' }}>{match.team2}</TeamName>
                                                 {match.team2Crest && <img src={match.team2Crest} alt="" style={{ width: '3.5rem', height: '2.5rem', objectFit: 'contain', borderRadius: '0.4rem', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }} />}
                                             </div>
 

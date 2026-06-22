@@ -15,6 +15,9 @@ const HomeStyleContainer = styled.section`
     img{
         border-radius:2rem;  
         filter: brightness(0.7);      
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
     
     h1{
@@ -31,6 +34,32 @@ const HomeStyleContainer = styled.section`
 
     span{
         color: ${({ theme }) => theme.colors.greenColor};
+    }
+
+    @media (max-width: 1024px) {
+        height: 60vh;
+        h1 {
+            font-size: 5rem;
+            transform: translateY(-28rem);
+        }
+    }
+
+    @media (max-width: 768px) {
+        height: 45vh;
+        padding: 1.5rem;
+        h1 {
+            font-size: 3.5rem;
+            transform: translateY(-18rem);
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        height: 35vh;
+        h1 {
+            font-size: 2.6rem;
+            transform: translateY(-13rem);
+        }
     }
     
 `;
@@ -87,9 +116,9 @@ const TabContainer = styled.div`
 `;
 
 const TabButton = styled.button`
-    background-color: ${(props) => props.active ? props.theme.colors.greenColor : '#201e1fff'};
-    color: ${(props) => props.active ? 'white' : 'white'};
-    border: ${(props) => props.active ? `2px solid ${props.theme.colors.greenColor}` : '2px solid #27272a'};
+    background-color: ${(props) => props.$active ? props.theme.colors.greenColor : '#201e1fff'};
+    color: ${(props) => props.$active ? 'white' : 'white'};
+    border: ${(props) => props.$active ? `2px solid ${props.theme.colors.greenColor}` : '2px solid #27272a'};
     padding: 0.8rem 1.8rem;
     border-radius: 1rem;
     cursor: pointer;
@@ -99,7 +128,7 @@ const TabButton = styled.button`
     font-family: ${(p) => p.theme.fonts.base};
 
     &:hover {
-        background-color: ${(props) => props.active ? '#04585bff' : '#27272a'};
+        background-color: ${(props) => props.$active ? '#04585bff' : '#27272a'};
         transform: scale(1.03);
     }
 `;
@@ -122,7 +151,7 @@ const MatchCard = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: ${(props) => props.isLive ? `2px solid ${props.theme.colors.purpleColor}` : '4px solid transparent'};
+    border-top: ${(props) => props.$isLive ? `2px solid ${props.theme.colors.purpleColor}` : '4px solid transparent'};
     transition: all 0.2s ease-in-out;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 
@@ -137,7 +166,7 @@ const TeamName = styled.span`
     font-size: 1.8rem;
     font-weight: 600;
     width: 35%;
-    text-align: ${(props) => props.align || 'left'};
+    text-align: ${(props) => props.$align || 'left'};
     color: #f3f4f6;
 `;
 
